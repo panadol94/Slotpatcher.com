@@ -291,6 +291,23 @@ function initCarousel() {
     var nextBtn = document.getElementById('carouselNext');
     if (prevBtn) prevBtn.addEventListener('click', function() { goToSlide(carouselCurrent - 1); });
     if (nextBtn) nextBtn.addEventListener('click', function() { goToSlide(carouselCurrent + 1); });
+    var carousel = document.getElementById('heroSwiper');
+    if (carousel) carousel.addEventListener('focusin', function(event) {
+        var control = event.target;
+        if (!control.matches('.carousel-dot, .carousel-arrow')) return;
+        // Native focus scrolling does not account for the fixed scan dock.
+        requestAnimationFrame(function() {
+            if (document.activeElement !== control || !control.matches(':focus-visible')) return;
+            var dock = document.querySelector('.bottom-nav');
+            if (!dock || !dock.getClientRects().length) return;
+            var visibleBottom = dock.getBoundingClientRect().top;
+            var scanDisc = dock.querySelector('.hack-btn-inner');
+            if (scanDisc) visibleBottom = Math.min(visibleBottom, scanDisc.getBoundingClientRect().top);
+            // Include the focus outline and the disc's outer ring in the clearance.
+            var overlap = control.getBoundingClientRect().bottom + 16 - visibleBottom;
+            if (overlap > 0) window.scrollBy({ top: overlap, behavior: 'instant' });
+        });
+    });
     startCarouselTimer();
 }
 
