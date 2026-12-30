@@ -616,31 +616,59 @@ body {
 
 .carousel-dots {
     position: absolute;
-    bottom: 10px;
+    bottom: 0;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
-    gap: 6px;
+    gap: 0;
     z-index: 5;
 }
 
-.hero-carousel .carousel-dots { bottom: 12px; }
+.hero-carousel .carousel-dots { bottom: 0; }
 
 .carousel-dot {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    touch-action: manipulation;
+}
+
+.carousel-dot::before {
+    content: '';
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.5);
-    cursor: pointer;
-    transition: all 0.3s;
-    border: none;
-    padding: 0;
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+    transition: width 0.3s, background-color 0.3s;
 }
 
-.carousel-dot.active {
+.carousel-dot.active::before {
     background: #ffd33d;
     width: 20px;
     border-radius: 4px;
+}
+
+.carousel-dot:hover,
+.carousel-dot:focus-visible {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.carousel-dot:focus-visible {
+    outline: 2px solid #ffd33d;
+    outline-offset: -3px;
+}
+
+.carousel-dot:active { background: rgba(0, 0, 0, 0.65); }
+
+@media (prefers-reduced-motion: reduce) {
+    .carousel-dot::before { transition: none; }
 }
 
 /* Arrows hidden on mobile per design — keep base styles for desktop override */
@@ -4118,11 +4146,19 @@ select:focus-visible,
     font-family: 'SF Mono', 'JetBrains Mono', Consolas, monospace;
     font-size: 13px;
     font-weight: 700;
-    color: var(--brand-red);
+    color: var(--ink-secondary);
     margin-top: 2px;
     letter-spacing: 0;
     transition: transform 0.2s ease;
     white-space: nowrap;
+}
+.telemetry-note {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+    color: var(--ink-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
 }
 .tel-value.just-ticked {
     animation: telTick 0.3s ease-out;

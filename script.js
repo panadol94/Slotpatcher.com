@@ -278,6 +278,9 @@ function initCarousel() {
     for (var i = 0; i < carouselTotal; i++) {
         var dot = document.createElement('button');
         dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', 'Banner ' + (i + 1) + ' daripada ' + carouselTotal);
+        dot.setAttribute('aria-current', i === 0 ? 'true' : 'false');
         dot.setAttribute('data-index', i);
         dot.addEventListener('click', function() {
             goToSlide(parseInt(this.getAttribute('data-index')));
@@ -318,27 +321,11 @@ function initHomepageTelemetry() {
     var nodesEl = document.getElementById('telNodes');
     if (!scansEl) return;
 
-    var scans = 47200 + Math.floor(Math.random() * 800);
-    var totalWin = 8400000 + Math.floor(Math.random() * 600000);
-    var users = 12800 + Math.floor(Math.random() * 400);
-    var activeNodes = 22 + Math.floor(Math.random() * 4);
-    var totalNodes = 25;
-
-    function fmtN(n) { return n.toLocaleString('en-US'); }
-    function fmtRM(n) {
-        if (n >= 1000000) return 'RM ' + (n / 1000000).toFixed(2) + 'M';
-        if (n >= 1000) return 'RM ' + (n / 1000).toFixed(1) + 'K';
-        return 'RM ' + n;
-    }
-    function fmtUsers(n) {
-        if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
-        return String(n);
-    }
-
-    scansEl.textContent = fmtN(scans);
-    if (winEl) winEl.textContent = fmtRM(totalWin);
-    if (usersEl) usersEl.textContent = fmtUsers(users);
-    if (nodesEl) nodesEl.textContent = activeNodes + '/' + totalNodes;
+    // No operational-statistics source is connected. Keep unavailable values
+    // consistent with the initial HTML; never substitute generated totals.
+    [scansEl, winEl, usersEl, nodesEl].forEach(function(el) {
+        if (el) el.textContent = '—';
+    });
 }
 
 function goToSlide(index) {
@@ -350,6 +337,7 @@ function goToSlide(index) {
     var dots = document.querySelectorAll('.carousel-dot');
     dots.forEach(function(d, i) {
         d.classList.toggle('active', i === carouselCurrent);
+        d.setAttribute('aria-current', i === carouselCurrent ? 'true' : 'false');
     });
 
     startCarouselTimer();
