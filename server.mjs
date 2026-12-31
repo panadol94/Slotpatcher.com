@@ -502,7 +502,7 @@ async function handleStatic(req, res, requestUrl) {
     const body = await fs.readFile(filePath);
     res.writeHead(200, {
       'Content-Type': contentTypeFor(filePath),
-      'Cache-Control': filePath.endsWith('.html') ? 'no-cache' : 'public, max-age=31536000, immutable'
+      'Cache-Control': /\.(?:html|xml|txt)$/i.test(filePath) ? 'no-cache' : 'public, max-age=31536000, immutable'
     });
     if (req.method === 'HEAD') {
       res.end();
